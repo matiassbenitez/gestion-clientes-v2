@@ -1,0 +1,51 @@
+<div class="customer-card">
+    <div class="card-header">
+        <span class="customer-id">ID: <%= customer.id %></span>
+        <% if (customer.is_deleted) { %>
+        <a
+            id="toggleStatusButton"
+            class="btn btn-outline-success"
+            href="/customers/<%= customer.id %>/toggleStatus"
+            >Habilitar Cliente</a
+        >
+        <% } else { %>
+        <a
+            id="toggleStatusButton"
+            class="btn btn-outline-danger"
+            href="/customers/<%= customer.id %>/toggleStatus"
+            >Deshabilitar Cliente</a
+        >
+        <% } %>
+        <h2><%= customer.name %></h2>
+    </div>
+
+    <div class="card-body">
+        <div class="detail-group">
+            <span class="detail-label">Teléfono:</span>
+            <span class="detail-value"><%= customer.phone_number %></span>
+        </div>
+        <div class="detail-group">
+            <span class="detail-label">Dirección:</span>
+            <span class="detail-value"><%= customer.address %></span>
+        </div>
+        <div class="detail-group">
+            <span class="detail-label">Ciudad:</span>
+            <span class="detail-value"><%= customer.city %></span>
+        </div>
+        <div class="detail-group">
+            <span class="detail-label">Provincia:</span>
+            <span class="detail-value"><%= customer.state %></span>
+        </div>
+        <div class="detail-group">
+            <a class="btn btn-primary" href="#" id="backButton">Volver</a>
+            <a class="btn btn-primary" href="/customers/update/<%= customer.id %>"
+                >Editar</a
+            >
+            <a class="btn btn-primary" href="/transactions?customer_id=<%= customer.id %>&customer_name=<%= encodeURIComponent(customer.name) %>"
+                >Movimientos</a
+            >
+        </div>
+        <a href="/" class="btn btn-back">Volver al inicio</a>
+    </div>
+</div>
+<script src="/js/main.js"></script>

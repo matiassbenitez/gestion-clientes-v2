@@ -1,0 +1,59 @@
+<!-- <h1 class="my-4 text-center text-primary">Gestión de Clientes</h1> 
+<div class="d-flex gap-2 mb-4 flex-wrap justify-content-center"> 
+  <a class="btn btn-primary" href="/customers/create">Agregar cliente</a>
+  <a class="btn btn-primary" href="/customers/search">Buscar Cliente</a>
+  <a class="btn btn-primary" href="/customers">Mostrar clientes</a>
+  <a class="btn btn-primary" href="/transactions/create">Ingresar Movimientos</a>
+  <a class="btn btn-primary" href="/zones">Gestionar Zonas</a>
+  <a class="btn btn-primary" href="/report/2024">Ver Reporte 2024</a>
+</div> -->
+   <form action="/logout" method="POST" style="display: inline;">
+      <button class="btn btn-outline-danger" type="submit">
+        Cerrar Sesión
+      </button>
+    </form>
+<h1 class="my-4 text-center text-primary">Gestión de Clientes</h1> 
+<p>Cantidad de clientes: <%= count %></p>
+<div class="d-flex gap-2 mb-4 flex-wrap justify-content-center">
+
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Clientes
+        </button>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/customers/create">Agregar cliente</a></li>
+            <li><a class="dropdown-item" href="/customers">Mostrar todos</a></li>
+            <li><a class="dropdown-item" href="/customers/search">Buscar cliente</a></li>
+        </ul>
+    </div>
+
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Movimientos
+        </button>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/transactions/create">Ingresar Movimiento</a></li>
+            <li><a class="dropdown-item" href="/transactions/history">Ver Historial</a></li> </ul>
+    </div>
+
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Reportes y Config.
+        </button>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/report">Reporte Anual</a></li>
+            <li><a class="dropdown-item" href="/report/general">Reporte General</a></li>
+            <li><a class="dropdown-item" href="/zones">Gestionar Zonas</a></li>
+        </ul>
+    </div>
+
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Deuda
+        </button>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/debts">Agregar Deuda</a></li>
+        </ul>
+    </div>
+
+</div>

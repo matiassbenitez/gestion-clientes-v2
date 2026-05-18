@@ -1,0 +1,9 @@
+<script src="/js/monthly-chart.js" defer></script>
+<h1 id="title" class="my-4 text-center text-primary"><%= title %></h1> 
+<div class="chart-container" style="position: relative; height: 50vh; min-height: 400px;">
+  <canvas id="barChart" data-chart-data='<%- JSON.stringify(chartData) %>'></canvas>
+</div>
+<div id="reportTableContainer">
+</div>
+<a href="/" class="btn btn-back">Volver al inicio</a>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

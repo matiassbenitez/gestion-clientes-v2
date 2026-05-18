@@ -1,0 +1,819 @@
+/* public/css/style.css */
+
+/* Variables CSS para facilitar el cambio de colores */
+:root {
+    --primary-color: #007bff; /* Azul vibrante */
+    --secondary-color: #6c757d; /* Gris para texto secundario */
+    --background-color: #f8f9fa; /* Fondo claro */
+    --text-color: #343a40; /* Texto oscuro principal */
+    --link-color: #007bff; /* Color de enlaces */
+    --link-hover-color: #0056b3; /* Color de enlaces al pasar el mouse */
+    --border-color: #dee2e6; /* Color de bordes */
+    --spacing-unit: 1rem; /* Unidad base para márgenes y paddings */
+    --status-active-color: #28a745; /* Un verde estándar de éxito (Success) */
+    --status-deactive-color: #dc3545; /* Un rojo estándar de peligro (Danger) */
+
+}
+
+/* Reset básico y estilos generales */
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex; /* Para centrar contenido */
+    justify-content: center;
+    align-items: flex-start; /* Alineación superior en pantallas grandes */
+    min-height: 100vh; /* Ocupar al menos toda la altura de la ventana */
+}
+
+/* Contenedor principal para centrar el contenido y limitar el ancho */
+.container {
+    background-color: #ffffff;
+    padding: calc(var(--spacing-unit) * 3); /* Un buen padding alrededor */
+    margin: calc(var(--spacing-unit) * 2); /* Margen exterior */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    max-width: 800px; /* Ancho máximo para legibilidad */
+    width: 100%; /* Ocupa todo el ancho disponible hasta el max-width */
+    height:100%;
+    box-sizing: border-box; /* Incluir padding y borde en el ancho/alto */
+}
+
+/* Estilos para encabezados */
+h1, h2 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+    font-weight: 600;
+}
+
+h1 {
+    font-size: 2.5em;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: var(--spacing-unit);
+}
+
+h2 {
+    font-size: 1.8em;
+    color: var(--secondary-color);
+}
+
+/* Estilos para la lista de opciones */
+ul {
+    list-style: none; /* Quitar viñetas predeterminadas */
+    padding: 0;
+    margin: calc(var(--spacing-unit) * 2) 0;
+    display: flex; /* Para que los ítems estén en fila en pantallas grandes */
+    flex-wrap: wrap; /* Para que se envuelvan en pantallas pequeñas */
+    gap: var(--spacing-unit); /* Espacio entre los ítems */
+    justify-content: center; /* Centrar los ítems de la lista */
+}
+
+ul li {
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    flex-grow: 1; /* Permite que los ítems crezcan para ocupar espacio */
+    text-align: center;
+    min-width: 180px; /* Ancho mínimo para cada botón de opción */
+}
+
+ul li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+ul li a {
+    display: block; /* Para que el enlace ocupe todo el área del li */
+    padding: var(--spacing-unit);
+    text-decoration: none;
+    color: var(--link-color);
+    font-weight: 500;
+    transition: color 0.2s ease-in-out;
+}
+
+ul li a:hover {
+    color: var(--link-hover-color);
+}
+
+/* Estilos para el párrafo de fecha */
+p {
+    text-align: center;
+    margin-top: calc(var(--spacing-unit) * 2.5);
+    font-size: 0.9em;
+    color: var(--secondary-color);
+}
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    text-decoration: none;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: calc(var(--spacing-unit) * 0.75) calc(var(--spacing-unit) * 1.5);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    line-height: 1; /* dejar que el padding determine la altura */
+    box-sizing: border-box;
+    transition: background-color 0.2s ease-in-out;
+}
+.btn-toggle-active {
+    background-color: var(--status-active-color);
+    color: #fff;
+    padding: calc(var(--spacing-unit) * 0.3) calc(var(--spacing-unit) * 0.7);
+}
+.btn-toggle-deactive {
+    background-color: var(--status-deactive-color);
+    color: #fff;
+    padding: calc(var(--spacing-unit) * 0.3) calc(var(--spacing-unit) * 0.7);
+}
+
+/* hover para ambos */
+button:hover, .btn:hover {
+    text-decoration: none;
+    background-color: var(--link-hover-color);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: calc(var(--spacing-unit) * 2);
+}
+table th, table td {
+    border: 1px solid var(--border-color);
+    padding: var(--spacing-unit);
+    text-align: left;
+}
+table th {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+}
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+form {
+    margin-top: calc(var(--spacing-unit) * 2);
+}
+form label {
+    display: block;
+    margin-bottom: calc(var(--spacing-unit) * 0.5);
+    font-weight: 600;
+}
+form input[type="text"], form input[type="email"], form input[type="password"], form input[type="number"], form select {
+    width: 100%;
+    padding: calc(var(--spacing-unit) * 0.5);
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+form input[type="text"]:focus, form input[type="email"]:focus, form input[type="password"]:focus, form input[type="number"]:focus, form select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los botones se envuelvan en pantallas pequeñas */
+    gap: var(--spacing-unit); /* Espacio entre los botones */
+    justify-content: center; /* Centrar los botones */
+    margin-bottom: calc(var(--spacing-unit) * 2);
+}
+
+/* Media Queries para Responsiveness */
+
+/* En pantallas más pequeñas (móviles) */
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start; /* Restaurar alineación superior en móviles */
+        padding-top: var(--spacing-unit); /* Pequeño padding arriba */
+    }
+
+    .container {
+        margin: var(--spacing-unit); /* Margen más pequeño en móviles */
+        padding: calc(var(--spacing-unit) * 2);
+    }
+
+    h1 {
+        font-size: 2em;
+        margin-bottom: var(--spacing-unit);
+    }
+
+    h2 {
+        font-size: 1.5em;
+    }
+
+    ul {
+        flex-direction: column; /* Apilar los ítems de la lista verticalmente */
+        gap: 0.8rem;
+    }
+
+    ul li {
+        min-width: unset; /* Deshacer el min-width para que ocupen el ancho completo */
+        width: 100%; /* Ocupar el 100% del ancho disponible */
+    }
+}
+
+/* En pantallas muy pequeñas (ej. iPhone SE) */
+@media (max-width: 480px) {
+    .container {
+        padding: var(--spacing-unit);
+        margin: 0.5rem;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    h2 {
+        font-size: 1.3em;
+    }
+}
+
+.account-container {
+    /* Define la altura máxima del contenedor principal (ej: el 80% de la ventana) */
+    height: 80vh; 
+    width: 100%;
+    display: flex;
+    flex-direction: column; /* Apila la cabecera sobre la lista */
+    border: 1px solid #ccc; /* Para visualizar el límite */
+}
+
+/* 1. Estilo para la Cabecera Fija */
+.fixed-header {
+    /* padding: 20px; */
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 0;
+    padding-right: 0;
+    background-color: #f8f8f8;
+    border-bottom: 2px solid #ddd;
+    /* Asegura que no se desplace con el resto del contenido */
+    position: sticky; 
+    top: 0;
+    z-index: 10;
+}
+
+.current-balance {
+    font-size: 2em;
+    color: #28a745; /* Verde para saldo positivo */
+}
+
+/* 2. Estilo para el Contenedor Desplazable */
+.movements-list-wrapper {
+    /* **CLAVE:** Permite el desplazamiento vertical dentro de este DIV */
+    overflow-y: auto; 
+    /* Ocupa el espacio restante después de la cabecera */
+    flex-grow: 1; 
+}
+
+/* Estilos de las filas de movimiento */
+.movement-row {
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table .fixed-header,
+.data-table .movement-row {
+    display: flex;
+
+}
+
+.table-row {
+    display: flex;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 0;
+    padding-right: 0;
+    /* padding: 10px; */
+    border-bottom: 1px solid #eee;
+}
+
+.positive {
+    color: #28a745; /* Verde */
+    font-weight: bold;
+}
+
+.negative {
+    color: #dc3545; /* Rojo */
+}
+
+#barChart {
+    /* Asegura que el canvas tenga una altura y anchura mínima */
+    width: 100%; /* Ocupa todo el ancho del contenedor */
+    max-width: 800px; /* Limita el ancho máximo para evitar que sea muy grande */
+    height: 400px; /* Dale una altura fija para que se dibuje */
+}
+
+.container {
+    /* Asegura que el contenedor principal también tenga un tamaño visible */
+    width: 90%;
+    margin: 0 auto;
+}
+
+
+.data-table {
+    width: 100%;
+    margin-top: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* 2. Estilo de Cabecera */
+.table-header {
+      font-weight: bold;
+      font-weight: bold;
+      background-color: #f0f0f0;
+      text-transform: uppercase;
+      font-size: 0.9em;
+  }
+
+/* Definición de anchos de columna para el reporte Mensual */
+.col-mes {
+    flex: 2; /* Mes ocupa más espacio a la izquierda */
+    padding-left: 10px;
+}
+.col-zone {
+    flex: 5; /* Zone ocupa más espacio a la izquierda */
+    padding-left: 10px;
+}
+
+.col-ingreso, .col-egreso, .col-saldo {
+    flex: 3; /* Los montos ocupan más espacio */
+}
+
+/* Alineación de todos los números */
+.col-amount {
+    text-align: right;
+    padding-right: 10px;
+}
+
+
+.customer-list .fixed-header [class^="col-"] {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.customer-list [class^="col-"] {
+    padding-left: 10px;
+    padding-right: 10px;
+    box-sizing: border-box; /* Asegura que el padding no afecte el ancho total */
+}
+/* Las columnas deben usar flex-grow para repartir el espacio. */
+.customer-list .col-id {
+    flex: 0.5; /* Más pequeño */
+}
+
+.customer-list .col-nombre {
+    flex: 3; /* Más grande para el nombre */
+    overflow: hidden;
+    min-width: 0; /* Necesario para que el texto se trunque correctamente */
+}
+
+.customer-list .col-ciudad,
+.customer-list .col-telefono,
+.customer-list .col-zona {
+    flex: 1.5;
+    /* text-align: right; <-- Puedes alinear aquí si lo deseas */
+}
+
+.customer-list .col-acciones {
+    flex: 1;
+    text-align: center;
+}
+
+.col-text-center {
+    text-align: center !important;
+}
+
+.customer-item:hover {
+    background-color: #f8f8f8;
+}
+
+.customer-card {
+    /* Contenedor principal elegante */
+    max-width: 400px;
+    margin: 30px auto; /* Centrar la tarjeta */
+    padding: 25px;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    border: 1px solid #eee;
+    font-family: Arial, sans-serif;
+}
+
+.card-header {
+    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+.card-header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 1.8em;
+}
+
+.customer-id {
+    display: block;
+    font-size: 0.8em;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.detail-group {
+    /* Flexbox para alinear etiqueta y valor */
+    display: flex; 
+    justify-content: space-between; /* Espacio entre los dos */
+    padding: 8px 0;
+    border-bottom: 1px dotted #eee; /* Separador sutil */
+}
+
+.detail-label {
+    font-weight: 600; /* Etiqueta en negrita */
+    color: #555;
+    flex-shrink: 0; /* Evita que la etiqueta se encoja */
+    margin-right: 15px;
+}
+
+.detail-value {
+    color: #333;
+    text-align: right; /* Alinea el valor a la derecha */
+}
+
+.btn-back {
+    display: block;
+    color: var(--border-color);
+    text-align: center;
+    margin-top: 20px;
+    padding: 10px 0;
+    background-color: var(--secondary-color);
+}
+/* * Estilos para mensajes de alerta (success y error) 
+ * Estos estilos replican la apariencia de alertas de frameworks modernos.
+ */
+
+/* Contenedor base de todas las alertas */
+.alert {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem; /* Esquinas redondeadas suaves */
+    font-size: 1rem;
+    line-height: 1.5;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center; /* Centra verticalmente el contenido */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra suave para que destaque */
+}
+
+/* Estilo para el mensaje de ÉXITO (success) */
+.alert-success {
+    /* Colores primarios: Verde */
+    color: #0f5132; /* Texto verde oscuro */
+    background-color: #d1e7dd; /* Fondo verde claro */
+    border-color: #badbcc; /* Borde verde medio */
+}
+
+/* Estilo para el mensaje de ERROR (danger) */
+.alert-danger {
+    /* Colores primarios: Rojo */
+    color: #842029; /* Texto rojo oscuro */
+    background-color: #f8d7da; /* Fondo rojo claro */
+    border-color: #f5c2c7; /* Borde rojo medio */
+}
+
+/* Opcional: Iconos para mejorar la claridad visual (usando un prefijo o emoji si no usas librerías de iconos) */
+.alert-success::before {
+    content: "✅ "; /* O usa '✓' o '👍' */
+    margin-right: 0.5rem;
+    font-weight: bold;
+}
+
+.alert-danger::before {
+    content: "❌ "; /* O usa '✗' o '🚨' */
+    margin-right: 0.5rem;
+    font-weight: bold;
+}
+
+#barChart {
+  width: 100%;
+}
+
+/* Estilo para hacerlo responsivo en dispositivos móviles (ajustar padding si es necesario) */
+@media (max-width: 600px) {
+    .alert {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+    }
+}
+
+  .customer-header-card {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los elementos se apilen en móviles */
+    justify-content: space-between;
+    align-items: center;
+    background-color: #e8f5e9; /* Un color suave para destacar, como un verde pálido */
+    border: 1px solid #c8e6c9;
+    border-radius: 12px;
+    padding: 20px 30px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  .customer-info {
+    flex-grow: 1;
+    min-width: 200px; /* Asegura que no se comprima demasiado */
+  }
+  .customer-info h1 {
+    font-size: 2rem;
+    color: #1b5e20; /* Verde oscuro para el nombre */
+    margin: 0 0 5px 0;
+  }
+  .customer-info p {
+    font-size: 1rem;
+    color: #43a047; /* Un verde medio para el ID */
+    margin: 0;
+  }
+  .customer-balance-box {
+    text-align: right;
+    padding-left: 20px;
+  }
+  .balance-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .balance-amount {
+    display: block;
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .balance-positive {
+    color: #388e3c; /* Verde fuerte */
+  }
+  .balance-negative {
+    color: #d32f2f; /* Rojo de alerta */
+  }
+  /* Ajuste para móviles */
+  @media (max-width: 600px) {
+    .customer-header-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .customer-balance-box {
+      margin-top: 15px;
+      text-align: left;
+      padding-left: 0;
+    }
+  }
+
+  /* 1. Contenedor principal: Define el layout Grid */
+.data-grid {
+    display: grid;
+    /* Define 6 columnas (0.5fr, 2fr, 1.5fr, 1.5fr, 1fr, 1fr) */
+    grid-template-columns: 1fr 2fr 1.5fr 2fr 1.5fr 2fr;
+    gap: 0; /* Sin espacio entre las celdas */
+}
+
+/* 2. Filas: Usar "display: contents" para que los hijos se alineen directamente en el Grid principal */
+.data-grid .table-row {
+    display: contents; 
+}
+
+/* 3. Estilo de celdas: Asegura que el contenido se ajuste y haya padding */
+/* NOTA: Si ya tienes padding definido en las clases col-*, puedes omitir este paso */
+.data-grid .table-row > span {
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+    /* Esto ayuda a manejar textos largos forzándolos a saltar de línea */
+    word-wrap: break-word; 
+    overflow: hidden;
+    text-overflow: ellipsis; /* Opcional: para mostrar ... */
+}
+
+/* 4. Estilo de encabezados: Para que se vean distintos, si es necesario */
+.data-grid .table-header > span {
+    font-weight: bold;
+    background-color: #f7f7f7;
+    border-bottom: 2px solid #ddd;
+}
+
+@media (max-width: 767px) {
+    
+    /* 1. Redefinir la plantilla de columnas para móvil */
+    .data-grid {
+        display:block;
+        /* De las 6 columnas originales, solo quedan visibles 4: ID, Nombre, Teléfono, Acciones */
+        grid-template-columns: 1fr 2fr 2fr 2fr; 
+        /* ID(0.5) | Nombre(3) | Teléfono(2) | Acciones(1) */
+        min-width: 100%; /* Asegura que ocupe todo el ancho del contenedor */
+    }
+    .data-grid .table-row {
+    display: flex;
+    flex-direction: column; /* Apilar los elementos verticalmente */
+    border: 1px solid var(--border-color); /* Borde para delimitar la tarjeta */
+    margin-bottom: var(--spacing-unit); /* Espacio entre tarjetas */
+    border-radius: 8px;
+    background-color: #fff; /* Fondo blanco para destacar */
+    padding: 0; /* Quitar el padding general */
+}
+
+
+.data-grid .table-header {
+    display: none;
+}
+
+    /* 2. Asegurar que las columnas ocultas realmente no se muestren */
+    .data-grid .col-hide-mobile {
+        display: none;
+    }
+
+    form input[type="text"], 
+form input[type="email"], 
+form input[type="password"], 
+form input[type="number"], 
+form select {
+    /* Mantener el 100% de ancho */
+    width: 100%; 
+    /* **CLAVE:** Altura mínima para que sean fáciles de tocar */
+    min-height: 44px; 
+    /* Asegurar buena legibilidad en móvil */
+    font-size: 1.05rem; 
+    /* El resto de tus estilos están bien */
+    padding: calc(var(--spacing-unit) * 0.5); 
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* Ajuste para el grupo de botones */
+.button-group {
+    /* En móvil, haz que los botones se apilen para facilitar la selección */
+    flex-direction: column; 
+    gap: 0.8rem;
+}
+.button-group button, .button-group .btn {
+    width: 100%; /* Ocupan todo el ancho de la tarjeta */
+}
+.table-header.movement-row {
+        display: none !important; /* Oculta los encabezados de columna en móvil */
+    }
+
+    /* 2. Transformar la fila en una Card */
+    .movement-row {
+        flex-direction: column; /* Apila los elementos verticalmente */
+        align-items: stretch; /* Estira los elementos al 100% de ancho */
+        border: 1px solid var(--border-color);
+        margin-bottom: var(--spacing-unit);
+        padding: 0; /* Quitamos el padding global para usarlo dentro de los span */
+        border-radius: 6px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+    
+    /* 3. Estilizar los spans (celdas) dentro de la Card */
+    .movement-row > span {
+        width: 100% !important; /* Asegurar ancho completo */
+        text-align: left !important; /* Alinear texto a la izquierda para mejor lectura */
+        padding: 8px 15px; /* Buen padding interno */
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    /* 4. Estilo especial para la información vital (Tipo/Monto) */
+    .movement-type {
+        font-weight: bold;
+        background-color: var(--background-color);
+        border-top-left-radius: 6px;
+        border-top-right-radius: 6px;
+    }
+
+    .movement-amount {
+        font-size: 1.5em; /* Hacer el monto más grande y visible */
+        font-weight: bold;
+        /* Alinear a la derecha para destacar, usando flex para forzarlo */
+        display: flex; 
+        justify-content: space-between; 
+    }
+    
+    /* 5. Ocultar la columna de Saldo Final */
+    .movement-running-balance {
+        display: none; /* Se oculta para ahorrar espacio */
+    }
+
+    /* 6. Mejorar el botón de acción (Anular) */
+    .void-button-container {
+        /* Usar display flex para centrar el botón */
+        display: flex !important; 
+        justify-content: flex-end !important; 
+        padding-top: 10px;
+        padding-bottom: 10px;
+        background-color: #fafafa;
+        border-bottom: none;
+        border-bottom-left-radius: 6px;
+        border-bottom-right-radius: 6px;
+    }
+    
+    .void-button {
+        width: auto;
+        margin-right: 15px;
+    }
+
+    /* Mostrar la etiqueta de la fecha */
+    .movement-date::before {
+        content: "Fecha: ";
+        font-weight: normal;
+        color: var(--secondary-color);
+        margin-right: 5px;
+    }
+
+    /* Mostrar la etiqueta del monto */
+    .movement-amount::before {
+        content: "Monto: ";
+        font-weight: normal;
+        color: var(--secondary-color);
+    }
+    .data-table .fixed-header.table-row {
+    display: none !important; 
+}
+
+/* 2. Transformar la fila en una Card */
+.data-table .table-body-row {
+    display: flex;
+    flex-direction: column; /* Apilar los datos */
+    border: 1px solid var(--border-color);
+    margin-bottom: var(--spacing-unit);
+    padding: 0; 
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* 3. Estilo base para cada celda/span dentro de la Card */
+.data-table .table-body-row > span {
+    width: 100% !important; 
+    text-align: left !important; /* Texto alineado a la izquierda */
+    padding: 8px 15px; 
+    border-bottom: 1px dotted #e0e0e0;
+    /* Usar flex para separar la Etiqueta (::before) del Valor */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 4. Estilo del Mes (Título de la Card) */
+.data-table .col-mes {
+    font-size: 1.2em;
+    font-weight: bold;
+    background-color: var(--primary-color);
+    color: white;
+    border-bottom: 1px solid var(--primary-color);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+/* 5. Estilo especial para el Saldo Neto */
+.data-table .col-saldo {
+    font-size: 1.3em;
+    font-weight: bold;
+    background-color: var(--background-color);
+    border-bottom: none;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+/* 6. Agregar etiquetas (::before) a las celdas de datos */
+.data-table .col-egreso.col-amount:nth-of-type(2)::before {
+    content: "Deudas:";
+    font-weight: normal;
+    color: var(--secondary-color);
+}
+.data-table .col-egreso.col-amount:nth-of-type(3)::before {
+    content: "Ventas:";
+    font-weight: normal;
+    color: var(--secondary-color);
+}
+.data-table .col-ingreso.col-amount::before {
+    content: "Ingresos:";
+    font-weight: normal;
+    color: var(--secondary-color);
+}
+.data-table .col-saldo.col-amount::before {
+    content: "Saldo Neto:";
+    font-weight: normal;
+    color: var(--secondary-color);
+}
+}
