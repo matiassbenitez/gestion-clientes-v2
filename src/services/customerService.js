@@ -40,7 +40,6 @@ const customerService = {
         }],
         where: { is_deleted: false },
         order: [['id', 'ASC']],
-        raw: true,
         nest: true,
       });
       return customers;
@@ -73,7 +72,6 @@ const customerService = {
                     // El campo 'CITY' (Ciudad) debe existir en tu modelo Customer
                     ['city', 'ASC'] 
                 ],
-                raw: true,
                 nest: true
             });
             
@@ -96,7 +94,6 @@ const customerService = {
           as: 'zone',
           attributes: ['id', 'name'],
         }],
-        raw: true,
         nest: true,
       });
       return customer;
@@ -114,7 +111,6 @@ const customerService = {
           },
           is_deleted: false,
         },
-        raw: true,
       });
       return customers;
     } catch (err) {
@@ -164,7 +160,6 @@ const customerService = {
         },
         order: [['id', 'ASC']],
         limit: 10,
-        raw: true,
       });
 
       return customers;

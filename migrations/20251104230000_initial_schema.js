@@ -1,11 +1,13 @@
+import { Sequelize } from 'sequelize';
+
 /** @type {import('sequelize').Migration} */
-export const up = async (context) => {
+export const up = async ({context: queryInterface }) => {
 
   // ==========================================================
   // 1. CREACIÓN DE TABLAS (SIN LLAVES FORÁNEAS AÚN)
   // Se crean las tablas principales primero.
   // ==========================================================
-  const { queryInterface, Sequelize } = context;
+  // const { queryInterface, Sequelize } = context;
   // --- Tabla: users ---
   await queryInterface.createTable('users', {
     id: {
@@ -54,11 +56,11 @@ export const up = async (context) => {
       allowNull: false,
     },
     phone_number: {
-      type: Sequelize.STRING(15),
+      type: Sequelize.TEXT,
       allowNull: true,
     },
     address: {
-      type: Sequelize.STRING(255),
+      type: Sequelize.TEXT,
       allowNull: true,
     },
     city: {
@@ -99,11 +101,11 @@ export const up = async (context) => {
       defaultValue: null,
     },
     description: {
-      type: Sequelize.STRING(50),
+      type: Sequelize.TEXT,
       defaultValue: null,
     },
     amount: {
-      type: Sequelize.DECIMAL(10, 2),
+      type: Sequelize.DECIMAL(15, 2),
       allowNull: false,
     },
     transaction_date: {
@@ -193,11 +195,11 @@ export const up = async (context) => {
 };
 
 /** @type {import('sequelize').Migration} */
-export const down = async (context) => {
+export const down = async (queryInterface) => {
   // ==========================================================
   // REVERTIR (SE ELIMINA EN ORDEN INVERSO DE DEPENDENCIA)
   // ==========================================================
-  const { queryInterface } = context;
+  // const { queryInterface } = context;
   // Primero las tablas dependientes
   await queryInterface.dropTable('debts');
   await queryInterface.dropTable('transactions');

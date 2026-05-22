@@ -46,7 +46,6 @@ const transactionService = {
           is_reconciled: false,
         },
         order: [['transaction_date', 'ASC'], ['id', 'ASC']],
-        raw: true,
       });
       return transactions.reverse();
     } catch (err) {
@@ -97,7 +96,6 @@ getInitialBalance: async (customer_id, startDate) => {
                 }
             },
             group: ['customer_id'], // Agrupar por customer_id para que SUM funcione
-            raw: true
         });
 
         const initialBalance = result ? parseFloat(result.total_balance) : 0;
@@ -121,7 +119,6 @@ getInitialBalance: async (customer_id, startDate) => {
                 }
             },
             group: ['customer_id'],
-            raw: true
         });
 
         const finalBalance = result ? parseFloat(result.total_balance) : 0;
@@ -159,7 +156,6 @@ getInitialBalance: async (customer_id, startDate) => {
                     ['transaction_date', 'ASC'],
                     ['id', 'ASC']
                 ],
-                raw: true,
             });
             return transactions.reverse();
 
@@ -180,7 +176,6 @@ getInitialBalance: async (customer_id, startDate) => {
         is_reconciled: false,
       },
       group: ['customer_id'],
-      raw: true
     });
     const balance = result ? parseFloat(result.total_balance) : 0;
     return balance;
@@ -217,7 +212,6 @@ getInitialBalance: async (customer_id, startDate) => {
       },
       group: [sequelize.literal('EXTRACT(MONTH FROM transaction_date)')],
       order: [[sequelize.literal('month'), 'ASC']],
-      raw: true,
     });
     const debtReport = await Debt.findAll({
       attributes: [
@@ -229,7 +223,6 @@ getInitialBalance: async (customer_id, startDate) => {
       },
       group: [sequelize.literal('EXTRACT(MONTH FROM debt_date)')],
       order: [[sequelize.literal('month'), 'ASC']],
-      raw: true,
     });
     const finalReport = [];
     for (let month = 1; month <= 12; month++) {
@@ -277,7 +270,6 @@ getInitialBalance: async (customer_id, startDate) => {
       order: [
           [sequelize.col('zone_name'), 'ASC'] // También usamos el alias de columna aquí
       ],
-      raw: true,
     });
     console.log(`Informe generado:`, report);
     return {
@@ -297,7 +289,6 @@ getInitialBalance: async (customer_id, startDate) => {
       ],
       where: { is_deleted: false },
       order: [[sequelize.literal('year'), 'ASC']],
-      raw: true,
     });
     return years.map(y => parseInt(y.year));
   },
@@ -314,7 +305,6 @@ getInitialBalance: async (customer_id, startDate) => {
           sequelize.literal('EXTRACT(MONTH FROM transaction_date)')
       ],
       order: [[sequelize.literal('year'), 'ASC'], [sequelize.literal('month'), 'ASC']],
-      raw: true,
     });
     return monthsYears.map(my => ({
       year: parseInt(my.year),

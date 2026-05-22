@@ -1,6 +1,6 @@
 {
-  "name": "bellamoda",
-  "version": "1.0.0",
+  "name": "gestion-clientes-v2",
+  "version": "2.0.0",
   "main": "index.js",
   "type": "module",
   "scripts": {
@@ -10,8 +10,8 @@
     "db:down": "node migrate.js down"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Matías Sebastián Benítez",
+  "license": "MIT",
   "description": "",
   "dependencies": {
     "bcryptjs": "^3.0.2",
